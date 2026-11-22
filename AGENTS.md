@@ -6,14 +6,17 @@ hold the rules every MXM repository keeps.
 
 # Purpose
 
-The TWF voice (Targeted Wavetable Filtering), lifted out of MXM Model Drums' DSP crate with its
-history on 2026-11-09, so that the drums and `mxm-twf-synth`'s keyboard instruments play one voice
-(ops' `plans/plan-mxm-twf.md` D2 and ruling 10; its name and home the owner's). **Private**, a
-repository of its own, GPL-3.0-or-later as the drums are. Framework-free: no GUI or plugin types,
-one runtime dependency (the kit's `mxm-rng`).
+The TWF voice (Targeted Wavetable Filtering), MXM Model Drums' synthesized voice, lifted out of
+its DSP crate with its history on 2026-11-09 (ops' `plans/plan-mxm-twf.md` D2 and ruling 10; its
+name and home the owner's). **The drums' voice alone since 2026-11-10**: `mxm-twf-synth` took its
+own copy, `mxm-twf-synth-voice`, so a keyboard's change no longer has to be proved harmless to the
+drums (the owner: "If you are spending a lot of time making sure you dont change the drums,
+perhaps make a split in the code?"; [NOTES.md](NOTES.md)). A repository of its own, public
+with the drums since 2026-11-22 (the owner: "If they are out in beta, their repos should also be published"), GPL-3.0-or-later as the
+drums are. Framework-free: no GUI or plugin types, one runtime dependency
+(the kit's `mxm-rng`).
 
-The technique: Model Drums' `docs/drum-synthesis.md`. What a keyboard needs of it, each off for
-every drum: the plan's §2.
+The technique: Model Drums' `docs/drum-synthesis.md`.
 
 # Ownership
 
@@ -28,15 +31,11 @@ every drum: the plan's §2.
 # Local Contracts
 
 - **No consumer pays for another's features, in sound or in CPU** (the owner, 2026-11-09: "the
-  shared code must not come at the cost of more CPU for any consumer of the code"). A feature
-  added for one instrument (a keyboard's hold, release, partners or larger tables; a drum's wires
-  or metal) is off for the others at its default, and then:
-  - **every other consumer renders bit-identical**: Model Drums' fingerprint of every patch
-    (*Verification*), before and after;
-  - **costs every other consumer no more CPU**: each consumer's cost examples before and after
-    (Model Drums' `model_drums_synth_kick_cost` and `model_drums_engine_cost`; mxm-twf-synth's
-    once it has one), release, subnormals flushed, the median of three runs; a change that costs
-    one more is not kept.
+  shared code must not come at the cost of more CPU for any consumer of the code"): should a second
+  consumer take this crate again, a feature added for one is off for the others at its default,
+  every other one renders bit-identical (Model Drums' fingerprint of every patch, *Verification*)
+  and costs no more CPU (each one's cost examples before and after, release, the median of three
+  runs).
 - **The mix is the sum of the sections rendered alone**; every section is off, and not run, at
   level 0.
 - **`Controls::apply` is a pure function**; a strike at full velocity under neutral controls plays
@@ -55,8 +54,8 @@ every drum: the plan's §2.
 
 # Work Guidance
 
-- A change for a keyboard instrument goes through ops' `plans/plan-mxm-twf.md` (§2) with the
-  owner's word; a change for a drum through Model Drums' own plans.
+- A change goes through Model Drums' own plans. A keyboard's goes into mxm-twf-synth's own copy,
+  never here.
 
 # Verification
 
