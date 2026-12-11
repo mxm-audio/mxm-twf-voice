@@ -3,8 +3,8 @@
 //!
 //! **Why it is here.** The instrument's goal is realistic drums; physical modelling is a tool, not
 //! the goal (the owner, 2026-09-29: "The goal is realistic drums. Not physical modelled in itself.
-//! That is just the tool"). This voice answers how close ordinary synthesis gets to a recorded kick
-//! (`plans/plan-mxm-model-drums-synth-kick.md`), and it becomes a drum synth afterwards (the owner:
+//! That is just the tool"). This voice answers how close ordinary synthesis gets to a recorded kick,
+//! and it becomes a drum synth afterwards (the owner:
 //! "having things separate is the most logical way to do that"). So every section is a voice of its
 //! own: its own pitch, envelope, drive and velocity response, rendered alone or in the mix. The
 //! sections share only the strike (its moment and velocity) and the recording chain's low cut on the
