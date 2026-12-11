@@ -15,7 +15,7 @@ any consumer of the code": every change is measured in every consumer (AGENTS.md
 ## How it was lifted
 
 `crates/mxm-model-drums-dsp/src/synth_kick.rs` and its history (17 commits since the drums' own
-repository began, 2026-10-06; before that it is in the archived monorepo) taken with `git
+repository began, 2026-10-06) taken with `git
 filter-branch` from a clone of mxm-model-drums at `81e43b3`, the file moved to `src/lib.rs`
 unchanged. The drums keep `synth_kick` as a module that re-exports this crate, so none of their
 code changed. Fingerprint before the lift, every patch the drums ship struck at 1, 0.5 and 0.15 and
